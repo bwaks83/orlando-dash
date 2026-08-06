@@ -240,7 +240,7 @@
         <div class="panel kpi"><div class="label">Retail sales 2026 (diffuser + scent)</div><div class="value" id="kpiRetailSales">—</div><div class="sub" id="kpiRetailSalesSub"></div></div>
         <div class="panel kpi"><div class="label">Monthly scent cost</div><div class="value" id="kpiAromaCost">—</div><div class="sub" id="kpiAromaCostSub"></div></div>
         <div class="panel kpi"><div class="label">Payments received</div><div class="value" id="kpiPaymentsReceived">—</div><div class="sub" id="kpiPaymentsReceivedSub"></div></div>
-        <div class="panel kpi finance-projected"><div class="label">Projected Annual Revenue 2026</div><div class="value" id="kpiProjectedAnnualRevenue">—</div><div class="sub">((RR - scent cost) × 12) + retail sales</div></div>
+        <div class="panel kpi finance-projected"><div class="label">Projected Annual Revenue 2026</div><div class="value" id="kpiProjectedAnnualRevenue">—</div><div class="sub">(RR × 12) + retail sales</div></div>
       </div>
     </div>
   </section>
@@ -450,7 +450,7 @@ function computeKPIs({clients, profit, installs, payments, invoicesElisangela}){
   const monthlyScentCost = profit.reduce((a,r)=>a+getNumberField(r.fields || {}, "Custo aroma / mes"),0);
   const retailSales = invoicesElisangela.reduce((a,r)=>a+getNumberField(r.fields || {}, "Gross Rev"),0);
   const paymentsReceived = payments.reduce((a,r)=>a+getNumberField(r.fields || {}, "Amount Paid"),0);
-  const projectedAnnualRevenue = ((recurringRevenue - monthlyScentCost) * 12) + retailSales;
+  const projectedAnnualRevenue = (recurringRevenue * 12) + retailSales;
 
   // Gross Rev lists — Profitability table, "Lucratividade mes por diff" column.
   const grossRows = profit
