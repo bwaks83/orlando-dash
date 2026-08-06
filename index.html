@@ -240,7 +240,7 @@
         <div class="panel kpi"><div class="label">Retail sales 2026 (diffuser + scent)</div><div class="value" id="kpiRetailSales">—</div><div class="sub" id="kpiRetailSalesSub"></div></div>
         <div class="panel kpi"><div class="label">Monthly scent cost</div><div class="value" id="kpiAromaCost">—</div><div class="sub" id="kpiAromaCostSub"></div></div>
         <div class="panel kpi"><div class="label">Payments received</div><div class="value" id="kpiPaymentsReceived">—</div><div class="sub" id="kpiPaymentsReceivedSub"></div></div>
-        <div class="panel kpi finance-projected"><div class="label">Projected Annual Revenue 2026</div><div class="value" id="kpiProjectedAnnualRevenue">—</div><div class="sub">(RR × 12) + retail sales</div></div>
+        <div class="panel kpi finance-projected"><div class="label">Projected Annual Revenue 2026</div><div class="value" id="kpiProjectedAnnualRevenue">—</div><div class="sub">Recorded RR + current RR projection + retail sales</div></div>
       </div>
     </div>
   </section>
@@ -278,6 +278,8 @@ const CONFIG = {
   TABLE_INSTALLS: "tblUm1TdOrPxeDMlK",
   TABLE_PAYMENTS: "tblJOk41pqpPd2yXi",
   TABLE_INVOICES_ELISANGELA: "tbl3COdnpqiYMAih1",
+  TABLE_RR_HISTORY: "tblwC4wX5X4VdR6F9",
+  PROJECTION_YEAR: 2026,
 
   CURRENCY: "USD",
   LOCALE: "en-US",
@@ -413,7 +415,7 @@ function getClientName(fields){
   ]);
 }
 
-function computeKPIs({clients, profit, installs, payments, invoicesElisangela}){
+function computeKPIs({clients, profit, installs, payments, invoicesElisangela, rrHistory}){
   const now = new Date();
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
   const nextMonthStart = new Date(now.getFullYear(), now.getMonth()+1, 1);
@@ -450,7 +452,30 @@ function computeKPIs({clients, profit, installs, payments, invoicesElisangela}){
   const monthlyScentCost = profit.reduce((a,r)=>a+getNumberField(r.fields || {}, "Custo aroma / mes"),0);
   const retailSales = invoicesElisangela.reduce((a,r)=>a+getNumberField(r.fields || {}, "Gross Rev"),0);
   const paymentsReceived = payments.reduce((a,r)=>a+getNumberField(r.fields || {}, "Amount Paid"),0);
-  const projectedAnnualRevenue = (recurringRevenue * 12) + retailSales;
+  const completedMonths = now.getFullYear() < CONFIG.PROJECTION_YEAR
+    ? 0
+    : now.getFullYear() > CONFIG.PROJECTION_YEAR
+      ? 12
+      : now.getMonth();
+  const currentAndFutureMonths = 12 - completedMonths;
+
+  // Use one recorded RR value for each completed month. Current and future
+  // months use today's live RR from the Profitability table.
+  const recordedRrByMonth = new Map();
+  (rrHistory || []).forEach(record=>{
+    const fields = record.fields || {};
+    if(!fields.Month) return;
+    const monthDate = new Date(fields.Month + "T00:00:00");
+    if(monthDate.getFullYear() !== CONFIG.PROJECTION_YEAR) return;
+    const monthIndex = monthDate.getMonth();
+    if(monthIndex >= completedMonths) return;
+    recordedRrByMonth.set(monthIndex, getNumberField(fields, "RR"));
+  });
+
+  const historicalRrTotal = [...recordedRrByMonth.values()]
+    .reduce((sum, monthlyRr)=>sum + monthlyRr, 0);
+  const projectedRecurringRevenue = historicalRrTotal + (recurringRevenue * currentAndFutureMonths);
+  const projectedAnnualRevenue = projectedRecurringRevenue + retailSales;
 
   // Gross Rev lists — Profitability table, "Lucratividade mes por diff" column.
   const grossRows = profit
@@ -527,14 +552,15 @@ async function load(){
   document.getElementById("errorBox").innerHTML = "";
   document.getElementById("updated").textContent = "Loading…";
   try{
-    const [clients, profit, installs, payments, invoicesElisangela] = await Promise.all([
+    const [clients, profit, installs, payments, invoicesElisangela, rrHistory] = await Promise.all([
       airtableFetchAll(CONFIG.TABLE_CLIENTS),
       airtableFetchAll(CONFIG.TABLE_PROFIT),
       airtableFetchAll(CONFIG.TABLE_INSTALLS),
       airtableFetchAll(CONFIG.TABLE_PAYMENTS),
-      airtableFetchAll(CONFIG.TABLE_INVOICES_ELISANGELA)
+      airtableFetchAll(CONFIG.TABLE_INVOICES_ELISANGELA),
+      airtableFetchAll(CONFIG.TABLE_RR_HISTORY, {"fields[]":["Month", "RR", "Captured At", "Source"]})
     ]);
-    const k = computeKPIs({clients, profit, installs, payments, invoicesElisangela});
+    const k = computeKPIs({clients, profit, installs, payments, invoicesElisangela, rrHistory});
     render(k);
   }catch(e){
     console.error(e);
