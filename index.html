@@ -33,99 +33,109 @@
   header button:hover{background:#2a313e}
   header button:disabled{opacity:.5;cursor:not-allowed}
   main{padding:24px 28px;max-width:1400px;margin:0 auto}
-  .dashboard-groups{
+  .dashboard-kpis{
     display:grid;
-    grid-template-columns:minmax(280px,.85fr) minmax(0,1.65fr);
-    gap:18px;
-    align-items:stretch;
-  }
-  .metric-group{
+    grid-template-columns:repeat(15,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(175px,1fr));
+    gap:16px;
+    padding:18px;
     border:1px solid var(--border);
     border-radius:18px;
-    padding:18px;
-    position:relative;
-    overflow:hidden;
+    background:linear-gradient(145deg,rgba(61,220,151,.08),rgba(23,26,33,.96) 46%,rgba(23,26,33,.98));
   }
-  .metric-group::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    pointer-events:none;
-    opacity:.55;
-  }
-  .metric-group-operations{
-    background:linear-gradient(145deg, rgba(106,169,255,.09), rgba(23,26,33,.96) 46%, rgba(23,26,33,.98));
-  }
-  .metric-group-operations::before{
-    background:radial-gradient(circle at top left, rgba(106,169,255,.12), transparent 42%);
-  }
-  .metric-group-finance{
-    background:linear-gradient(145deg, rgba(61,220,151,.08), rgba(23,26,33,.96) 46%, rgba(23,26,33,.98));
-  }
-  .metric-group-finance::before{
-    background:radial-gradient(circle at top left, rgba(61,220,151,.11), transparent 42%);
-  }
-  .group-header{
-    position:relative;
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-between;
-    margin-bottom:14px;
-    padding-bottom:12px;
-    border-bottom:1px solid rgba(138,147,166,.16);
-  }
-  .group-header h2{
-    margin:0;
-    font-size:16px;
-    color:var(--text);
-    letter-spacing:.4px;
-    text-transform:none;
-  }
-  .group-eyebrow{
-    color:var(--muted);
-    font-size:11px;
-    letter-spacing:.8px;
-    text-transform:uppercase;
-    margin-bottom:4px;
-  }
-  .group-kpis{
-    position:relative;
+  .dashboard-kpis .kpi{
     display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:1fr;
+    align-items:center;
+    column-gap:20px;
+    min-height:126px;
+    padding:18px 22px;
+  }
+  .kpi-diffusers{grid-column:1 / 4;grid-row:1;}
+  .kpi-remote{grid-column:4 / 7;grid-row:1;}
+  .kpi-portable{grid-column:7 / 10;grid-row:1;}
+  .kpi-scent-purchase{grid-column:10 / 13;grid-row:1;}
+  .dashboard-kpis .kpi-remote,
+  .dashboard-kpis .kpi-portable{
+    grid-template-columns:1fr 1fr;
+  }
+  .dashboard-kpis .kpi-remote .label,
+  .dashboard-kpis .kpi-portable .label{width:100%;}
+  .dashboard-kpis .kpi-remote .value,
+  .dashboard-kpis .kpi-portable .value{justify-content:center;}
+  .kpi-clients{grid-column:1 / 5;grid-row:2;}
+  .kpi-rr{grid-column:5 / 9;grid-row:2;}
+  .kpi-retail{grid-column:9 / 13;grid-row:2;}
+  .dashboard-kpis .kpi-clients{
+    grid-template-columns:max-content max-content;
+    justify-content:center;
+    column-gap:22px;
+  }
+  .dashboard-kpis .kpi .label{
+    grid-column:1;grid-row:1;
+    min-height:0;margin:0;padding-right:18px;
+    border-right:1px solid rgba(138,147,166,.32);
+    align-items:center;
+    font-size:clamp(15px,1.35vw,20px);
+    line-height:1.2;
+    letter-spacing:.7px;
+    max-width:100%;
+  }
+  .dashboard-kpis .kpi .value{
+    grid-column:2;grid-row:1;
+    min-height:0;align-items:center;
+    font-size:clamp(30px,2.4vw,42px);
+    white-space:nowrap;
+  }
+  .dashboard-kpis .kpi .sub{
+    grid-column:1 / -1;grid-row:2;
+    min-height:0;margin-top:12px;
+    font-size:11px;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+  }
+  .kpi-projected{
+    grid-column:13 / -1;
+    grid-row:1 / span 2;
+    width:auto;
+    min-height:100%!important;
+    padding:30px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:14px;
+    background:linear-gradient(145deg,rgba(61,220,151,.13),rgba(23,26,33,.96) 65%);
+    border-color:rgba(61,220,151,.28);
+  }
+  .dashboard-kpis .kpi-projected{
+    display:flex!important;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
     gap:14px;
   }
-  .group-kpis-operations{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .group-kpis-finance{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    grid-template-rows:repeat(2,minmax(128px,1fr));
-  }
-  .finance-projected{
-    grid-column:3;
-    grid-row:1 / span 2;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-  }
-  .finance-projected .label,
-  .finance-projected .value,
-  .finance-projected .sub{
-    justify-content:center;
-    align-items:center;
-    text-align:center;
+  .dashboard-kpis .kpi-projected .label{font-size:clamp(17px,1.6vw,23px)!important;}
+  .dashboard-kpis .kpi-projected .value{font-size:clamp(34px,3vw,50px);}
+  .dashboard-kpis .kpi-projected .label,
+  .dashboard-kpis .kpi-projected .value,
+  .dashboard-kpis .kpi-projected .sub{
+    display:block;
     width:100%;
+    padding:0;
+    border:0;
+    margin:0;
+    text-align:center;
   }
-  .finance-projected .label{
-    margin-bottom:14px;
-  }
-  .finance-projected .sub{
-    margin-top:14px;
-  }
+  .dashboard-kpis .kpi-projected .label{min-height:0;}
+  .dashboard-kpis .kpi-projected .value{white-space:normal;}
+  .kpi-remote .sub,.kpi-portable .sub,.kpi-scent-purchase .sub{display:none!important;}
   .panel{
     background:var(--panel);border:1px solid var(--border);border-radius:12px;
     padding:18px 20px;
-  }
-  .metric-group .panel{
-    background:rgba(15,17,21,.58);
-    backdrop-filter:blur(6px);
   }
   .kpi{
     display:flex;
@@ -161,12 +171,18 @@
     display:flex;
     align-items:flex-start;
   }
-  .group-kpis-operations .kpi.ops-primary .label{
-    min-height:auto;
-    margin-top:14px;
-    margin-bottom:4px;
-    align-items:flex-end;
-  }
+  .expense-container{margin-top:18px;padding:20px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,rgba(106,169,255,.08),rgba(23,26,33,.96) 46%,rgba(23,26,33,.98));}
+  .expense-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;}
+  .expense-header h2{margin:0;font-size:16px;letter-spacing:.4px;}
+  .expense-header span{color:var(--muted);font-size:12px;}
+  .expense-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+  .expense-kpi{min-height:132px;display:flex;flex-direction:column;justify-content:center;}
+  .expense-kpi .label{color:var(--muted);font-size:12px;line-height:1.3;letter-spacing:.5px;text-transform:uppercase;min-height:30px;}
+  .expense-kpi .value{font-size:clamp(24px,2vw,34px);font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .expense-kpi .sub{margin-top:7px;color:var(--muted);font-size:11px;}
+  .expense-negative .value{color:#e58b8b;}
+  .expense-net{background:linear-gradient(145deg,rgba(61,220,151,.14),rgba(15,17,21,.75));border-color:rgba(61,220,151,.3);}
+  .expense-net .value{font-size:clamp(30px,2.5vw,40px);color:var(--good);}
   .delta-up{color:var(--good)}
   .delta-down{color:var(--bad)}
   .delta-flat{color:var(--muted)}
@@ -184,17 +200,21 @@
     padding:14px 16px;border-radius:10px;margin-bottom:16px;font-size:14px;
   }
   @media (max-width:1100px){
-    .dashboard-groups{grid-template-columns:1fr}
-    .group-kpis-finance{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
-    .finance-projected{grid-column:1 / -1;grid-row:auto}
+    .dashboard-kpis{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}
+    .dashboard-kpis .kpi{grid-column:auto!important;grid-row:auto!important;min-height:140px;padding:18px;column-gap:12px}
+    .kpi-projected{grid-column:3!important;grid-row:1 / span 2!important;width:auto;min-height:180px!important}
     .row{grid-template-columns:1fr}
+    .expense-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
   }
   @media (max-width:600px){
     main{padding:14px}
     header{padding:14px}
-    .metric-group{padding:14px}
-    .group-kpis-operations,.group-kpis-finance{grid-template-columns:1fr;grid-template-rows:auto}
-    .finance-projected{grid-column:auto;grid-row:auto}
+    .dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:minmax(130px,auto);gap:10px;padding:12px}
+    .kpi-projected{grid-column:2!important;grid-row:1 / span 2!important;width:auto;min-height:180px!important;padding:20px}
+    .expense-container{padding:14px}
+    .expense-kpis{grid-template-columns:1fr;gap:10px}
+    .expense-kpi{min-height:110px}
+    .expense-header{align-items:flex-start;flex-direction:column}
   }
 </style>
 </head>
@@ -210,38 +230,28 @@
 <main>
   <div id="errorBox"></div>
 
-  <section class="dashboard-groups">
-    <div class="metric-group metric-group-operations">
-      <div class="group-header">
-        <div>
-          <div class="group-eyebrow">Department</div>
-          <h2>Operations</h2>
-        </div>
-      </div>
+  <section class="dashboard-kpis">
+        <div class="panel kpi kpi-diffusers"><div class="label">Active diffusers</div><div class="value" id="kpiDiffusers">—</div></div>
+        <div class="panel kpi kpi-remote"><div class="label">Remote</div><div class="value" id="kpiModelRemote">—</div><div class="sub">diffusers</div></div>
+        <div class="panel kpi kpi-portable"><div class="label">Portable</div><div class="value" id="kpiModelPortable">—</div><div class="sub">diffusers</div></div>
+        <div class="panel kpi kpi-scent-purchase"><div class="label">Scent Subscription</div><div class="value" id="kpiModelScentPurchase">—</div><div class="sub">diffusers</div></div>
+        <div class="panel kpi kpi-clients"><div class="label">Active<br>Clients</div><div class="value" id="kpiClients">—</div></div>
+        <div class="panel kpi kpi-rr"><div class="label">Recurring Revenue</div><div class="value" id="kpiRR">—</div></div>
+        <div class="panel kpi kpi-retail"><div class="label">Retail Sales 2026</div><div class="value" id="kpiRetailSales">—</div></div>
+        <div class="panel kpi kpi-projected"><div class="label">Projected Annual Revenue 2026</div><div class="value" id="kpiProjectedAnnualRevenue">—</div><div class="sub">Recorded RR + current RR projection + retail sales</div></div>
+  </section>
 
-      <div class="group-kpis group-kpis-operations">
-        <div class="panel kpi ops-primary"><div class="label">Active clients</div><div class="value" id="kpiClients">—</div><div class="sub" id="kpiClientsSub"></div></div>
-        <div class="panel kpi ops-primary"><div class="label">Active diffusers</div><div class="value" id="kpiDiffusers">—</div><div class="sub" id="kpiDiffusersSub"></div></div>
-        <div class="panel kpi"><div class="label">Monthly scent consumption (mL)</div><div class="value" id="kpiAroma">—</div><div class="sub" id="kpiAromaSub"></div></div>
-        <div class="panel kpi"><div class="label">Diffusers installed this month</div><div class="value" id="kpiInstalls">—</div><div class="sub" id="kpiInstallsSub"></div></div>
-      </div>
-    </div>
-
-    <div class="metric-group metric-group-finance">
-      <div class="group-header">
-        <div>
-          <div class="group-eyebrow">Department</div>
-          <h2>Finance</h2>
-        </div>
-      </div>
-
-      <div class="group-kpis group-kpis-finance">
-        <div class="panel kpi"><div class="label">Recurring revenue (RR)</div><div class="value" id="kpiRR">—</div><div class="sub">current month</div></div>
-        <div class="panel kpi"><div class="label">Retail sales 2026 (diffuser + scent)</div><div class="value" id="kpiRetailSales">—</div><div class="sub" id="kpiRetailSalesSub"></div></div>
-        <div class="panel kpi"><div class="label">Monthly scent cost</div><div class="value" id="kpiAromaCost">—</div><div class="sub" id="kpiAromaCostSub"></div></div>
-        <div class="panel kpi"><div class="label">Payments received</div><div class="value" id="kpiPaymentsReceived">—</div><div class="sub" id="kpiPaymentsReceivedSub"></div></div>
-        <div class="panel kpi finance-projected"><div class="label">Projected Annual Revenue 2026</div><div class="value" id="kpiProjectedAnnualRevenue">—</div><div class="sub">Recorded RR + current RR projection + retail sales</div></div>
-      </div>
+  <section class="expense-container" aria-labelledby="monthlyProfitabilityHeading">
+    <div class="expense-header"><h2 id="monthlyProfitabilityHeading">Monthly Profitability</h2><span>estimated monthly allocation</span></div>
+    <div class="expense-kpis">
+      <div class="panel expense-kpi"><div class="label">Recurring Revenue</div><div class="value" id="expenseRR">—</div></div>
+      <div class="panel expense-kpi expense-negative"><div class="label">Remote Aroma Cost</div><div class="value" id="expenseAroma">—</div><div class="sub" id="expenseAromaSub"></div></div>
+      <div class="panel expense-kpi expense-negative"><div class="label">Shipping</div><div class="value" id="expenseShipping">—</div></div>
+      <div class="panel expense-kpi expense-negative"><div class="label">Installation &amp; System</div><div class="value" id="expenseInstallation">—</div></div>
+      <div class="panel expense-kpi"><div class="label">Revenue Before Split</div><div class="value" id="expenseBeforeSplit">—</div></div>
+      <div class="panel expense-kpi"><div class="label">Our 50% Share</div><div class="value" id="expenseOurShare">—</div></div>
+      <div class="panel expense-kpi expense-negative"><div class="label">Elisângela Support</div><div class="value" id="expenseSupport">—</div></div>
+      <div class="panel expense-kpi expense-net"><div class="label">Our Net Monthly Revenue</div><div class="value" id="expenseNet">—</div></div>
     </div>
   </section>
 
@@ -280,6 +290,12 @@ const CONFIG = {
   TABLE_INVOICES_ELISANGELA: "tbl3COdnpqiYMAih1",
   TABLE_RR_HISTORY: "tblwC4wX5X4VdR6F9",
   PROJECTION_YEAR: 2026,
+  REMOTE_AROMA_COST_PER_DIFFUSER: 65,
+  REMOTE_DIFFUSERS_WITH_AROMA_COST: 33,
+  MONTHLY_SHIPPING_COST: 50,
+  MONTHLY_INSTALLATION_SYSTEM_COST: 600,
+  ELISANGELA_MONTHLY_SUPPORT: 1500,
+  OUR_REVENUE_SHARE: 0.5,
 
   CURRENCY: "USD",
   LOCALE: "en-US",
@@ -375,8 +391,18 @@ function getNumberField(fields, fieldName){
 }
 
 function getTextField(fields, possibleFields){
+  const normalize = str => String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
   for(const fieldName of possibleFields){
-    const value = fields[fieldName];
+    const matchedKey = Object.prototype.hasOwnProperty.call(fields, fieldName)
+      ? fieldName
+      : Object.keys(fields).find(key => normalize(key) === normalize(fieldName));
+    if(!matchedKey) continue;
+    const value = fields[matchedKey];
 
     if(Array.isArray(value)){
       const cleaned = value
@@ -423,8 +449,15 @@ function computeKPIs({clients, profit, installs, payments, invoicesElisangela, r
 
   // Operations
   const totalClients = clients.length;
-  const totalDiffusers = profit.length;
   const scentConsumption = profit.reduce((a,r)=>a+getNumberField(r.fields || {}, "Consumo mes"),0);
+  const businessModelCounts = {remote:0, scentPurchase:0, portable:0};
+  profit.forEach(record=>{
+    const model = getTextField(record.fields || {}, ["Business Model"]).trim().toLowerCase();
+    if(model.includes("remote")) businessModelCounts.remote++;
+    else if(model.includes("scent purchase")) businessModelCounts.scentPurchase++;
+    else if(model.includes("portable")) businessModelCounts.portable++;
+  });
+  const totalDiffusers = businessModelCounts.remote + businessModelCounts.portable;
 
   const installsThisMonth = installs.filter(r=>{
     const d = getDateField(r.fields || {});
@@ -476,6 +509,11 @@ function computeKPIs({clients, profit, installs, payments, invoicesElisangela, r
     .reduce((sum, monthlyRr)=>sum + monthlyRr, 0);
   const projectedRecurringRevenue = historicalRrTotal + (recurringRevenue * currentAndFutureMonths);
   const projectedAnnualRevenue = projectedRecurringRevenue + retailSales;
+  const remoteAromaCost = CONFIG.REMOTE_DIFFUSERS_WITH_AROMA_COST * CONFIG.REMOTE_AROMA_COST_PER_DIFFUSER;
+  const monthlyOperatingCosts = remoteAromaCost + CONFIG.MONTHLY_SHIPPING_COST + CONFIG.MONTHLY_INSTALLATION_SYSTEM_COST;
+  const revenueBeforeSplit = recurringRevenue - monthlyOperatingCosts;
+  const ourShare = revenueBeforeSplit * CONFIG.OUR_REVENUE_SHARE;
+  const ourNetMonthlyRevenue = ourShare - CONFIG.ELISANGELA_MONTHLY_SUPPORT;
 
   // Gross Rev lists — Profitability table, "Lucratividade mes por diff" column.
   const grossRows = profit
@@ -491,12 +529,20 @@ function computeKPIs({clients, profit, installs, payments, invoicesElisangela, r
   return {
     totalClients,
     totalDiffusers,
+    businessModelCounts,
     scentConsumption,
     recurringRevenue,
     monthlyScentCost,
     retailSales,
     paymentsReceived,
     projectedAnnualRevenue,
+    remoteAromaCost,
+    monthlyShippingCost: CONFIG.MONTHLY_SHIPPING_COST,
+    monthlyInstallationSystemCost: CONFIG.MONTHLY_INSTALLATION_SYSTEM_COST,
+    revenueBeforeSplit,
+    ourShare,
+    elisangelaMonthlySupport: CONFIG.ELISANGELA_MONTHLY_SUPPORT,
+    ourNetMonthlyRevenue,
     diffMonth,
     diffPrevMonth,
     grossHigh,
@@ -506,30 +552,24 @@ function computeKPIs({clients, profit, installs, payments, invoicesElisangela, r
 
 function render(k){
   document.getElementById("kpiClients").textContent = fmtNum(k.totalClients);
-  document.getElementById("kpiClientsSub").textContent = `records in Clients`;
 
   document.getElementById("kpiDiffusers").textContent = fmtNum(k.totalDiffusers);
-  document.getElementById("kpiDiffusersSub").textContent = `records in Profitability`;
-
-  document.getElementById("kpiAroma").textContent = k.scentConsumption.toLocaleString(CONFIG.DATE_LOCALE,{maximumFractionDigits:0});
-  document.getElementById("kpiAromaSub").textContent = `sum of Consumo mes`;
-
-  const delta = k.diffMonth - k.diffPrevMonth;
-  const pct = k.diffPrevMonth ? (delta/k.diffPrevMonth*100) : (k.diffMonth?100:0);
-  const cls = delta>0?"delta-up":delta<0?"delta-down":"delta-flat";
-  const arrow = delta>0?"▲":delta<0?"▼":"▬";
-  document.getElementById("kpiInstalls").textContent = fmtNum(k.diffMonth);
-  document.getElementById("kpiInstallsSub").innerHTML =
-    `<span class="${cls}">${arrow} ${delta>=0?"+":""}${delta} (${pct.toFixed(0)}%)</span> vs last month (${k.diffPrevMonth})`;
+  document.getElementById("kpiModelRemote").textContent = fmtNum(k.businessModelCounts.remote);
+  document.getElementById("kpiModelScentPurchase").textContent = fmtNum(k.businessModelCounts.scentPurchase);
+  document.getElementById("kpiModelPortable").textContent = fmtNum(k.businessModelCounts.portable);
 
   document.getElementById("kpiRR").textContent = fmtMoney(k.recurringRevenue);
   document.getElementById("kpiRetailSales").textContent = fmtMoney(k.retailSales);
-  document.getElementById("kpiRetailSalesSub").textContent = `sum of Gross Rev`;
-  document.getElementById("kpiAromaCost").textContent = fmtMoney(k.monthlyScentCost);
-  document.getElementById("kpiAromaCostSub").textContent = `sum of Custo aroma / mes`;
-  document.getElementById("kpiPaymentsReceived").textContent = fmtMoney(k.paymentsReceived);
-  document.getElementById("kpiPaymentsReceivedSub").textContent = `sum of Amount Paid`;
   document.getElementById("kpiProjectedAnnualRevenue").textContent = fmtMoney(k.projectedAnnualRevenue);
+  document.getElementById("expenseRR").textContent = fmtMoney(k.recurringRevenue);
+  document.getElementById("expenseAroma").textContent = "− " + fmtMoney(k.remoteAromaCost);
+  document.getElementById("expenseAromaSub").textContent = `${fmtNum(CONFIG.REMOTE_DIFFUSERS_WITH_AROMA_COST)} Remote × ${fmtMoney(CONFIG.REMOTE_AROMA_COST_PER_DIFFUSER)} each`;
+  document.getElementById("expenseShipping").textContent = "− " + fmtMoney(k.monthlyShippingCost);
+  document.getElementById("expenseInstallation").textContent = "− " + fmtMoney(k.monthlyInstallationSystemCost);
+  document.getElementById("expenseBeforeSplit").textContent = fmtMoney(k.revenueBeforeSplit);
+  document.getElementById("expenseOurShare").textContent = fmtMoney(k.ourShare);
+  document.getElementById("expenseSupport").textContent = "− " + fmtMoney(k.elisangelaMonthlySupport);
+  document.getElementById("expenseNet").textContent = fmtMoney(k.ourNetMonthlyRevenue);
 
   const renderGrossRows = rows => rows.length===0
     ? `<tr><td colspan="2" class="skeleton">No records found.</td></tr>`
